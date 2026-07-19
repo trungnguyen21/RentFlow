@@ -1,0 +1,142 @@
+/* OpsView.css */
+
+.ops-view {
+  font-family: 'Inter', sans-serif;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.ops-view h1 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: #333;
+}
+
+.ops-panel {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid #eaeaea;
+}
+
+.ops-panel h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  color: #444;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+button.secondary-btn {
+  background: #6b7280;
+}
+button.secondary-btn:hover {
+  background: #4b5563;
+}
+
+button.danger-btn {
+  background: #ef4444;
+}
+button.danger-btn:hover {
+  background: #dc2626;
+}
+
+button.sm-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  margin-right: 0.5rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.ledger-table {
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th, table td {
+  border-bottom: 1px solid #eaeaea;
+  text-align: left;
+  padding: 0.75rem;
+}
+
+table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #333;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.debit {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.credit {
+  color: #10b981;
+  font-weight: 500;
+}
+
+/* Grid Layout */
+.ops-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.ops-column-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* grid items default to min-width:auto, which lets wide
+                   table content force the track past its 1fr share and
+                   overflow the page instead of scrolling internally */
+}
+
+.ops-column-right {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 6rem;
+  min-width: 0;
+}
+
+.h-full {
+  height: 100%;
+}
+
