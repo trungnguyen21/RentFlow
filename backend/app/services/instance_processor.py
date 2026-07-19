@@ -22,6 +22,15 @@ BACKOFF_SECONDS = [1, 2, 4]
 """Simulated backoff between retry attempts — short enough to stay
 demo-able live, still long enough for retry_count to visibly tick up."""
 
+STEP_DELAY_SECONDS = 1.0
+"""Pause after every persisted transition (START_CHARGING, CHARGE_SUCCEEDED,
+START_DISBURSING, DISBURSEMENT_SUCCEEDED, ...), independent of the retry
+backoff above. Without this, a happy-path instance walks SCHEDULED all the
+way to DISBURSED in a handful of milliseconds — faster than the ops
+dashboard's poll can ever catch a mid-flight state. This is the one knob
+that makes each ledger row appear as a distinct, observable step instead of
+the whole pipeline resolving in a single poll tick."""
+
 
 class InstanceProcessor:
     """Drives a single RequestInstance's charging and disbursing legs
@@ -43,12 +52,14 @@ class InstanceProcessor:
         disbursement_rail: DisbursementRailPort,
         chaos: ChaosControlPort,
         backoff_seconds: list[int] = BACKOFF_SECONDS,
+        step_delay_seconds: float = STEP_DELAY_SECONDS,
     ):
         self._uow_factory = uow_factory
         self._card_processor = card_processor
         self._disbursement_rail = disbursement_rail
         self._chaos = chaos
         self._backoff_seconds = backoff_seconds
+        self._step_delay_seconds = step_delay_seconds
 
     def _get(self, instance_id: str) -> RequestInstance:
         with self._uow_factory() as uow:
@@ -63,7 +74,12 @@ class InstanceProcessor:
             result = apply_event(instance, event)
             uow.ledger.append(result.ledger_entries)
             uow.instances.save(result.instance)
-            return result.instance
+            new_instance = result.instance
+        # Every transition (not just retries) pauses here — this is what
+        # makes each ledger row land as a distinct, pollable step on the
+        # dashboard rather than the whole leg resolving instantly.
+        time.sleep(self._step_delay_seconds)
+        return new_instance
 
     def _backoff_delay(self, attempt_number: int) -> float:
         idx = min(attempt_number - 1, len(self._backoff_seconds) - 1)

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { delay } from '../uiTiming';
 import './OpsView.css';
 
 interface RequestInstance {
@@ -78,43 +77,36 @@ function OpsView() {
 
   const advanceCycle = async () => {
     await axios.post('http://localhost:8000/ops/advance-cycle');
-    await delay();
     fetchData();
   };
 
   const retriggerCycle = async () => {
     await axios.post('http://localhost:8000/ops/retrigger-current-cycle');
-    await delay();
     fetchData();
   };
 
   const toggleChaos = async (reqId: string, type: 'card-fail' | 'disbursement-bounce' | 'disbursement-bad-info', enabled: boolean) => {
     await axios.post(`http://localhost:8000/ops/chaos/${reqId}/${type}`, { enabled });
-    await delay();
     fetchData();
   };
 
   const simulateCrash = async (instanceId: string) => {
     await axios.post(`http://localhost:8000/ops/instances/${instanceId}/simulate-crash`);
-    await delay();
     fetchData();
   };
 
   const resumeCrash = async (instanceId: string) => {
     await axios.post(`http://localhost:8000/ops/instances/${instanceId}/resume`);
-    await delay();
     fetchData();
   };
 
   const runReconciliation = async () => {
     await axios.post('http://localhost:8000/ops/reconciliation/run');
-    await delay();
     fetchData();
   };
 
   const injectUnmatched = async () => {
     await axios.post('http://localhost:8000/ops/reconciliation/inject-unmatched-bank-row', { amount: 1850 });
-    await delay();
     fetchData();
   };
 

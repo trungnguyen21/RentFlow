@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { delay } from '../uiTiming';
 import './LandlordDashboard.css';
 
 interface RentRequest {
@@ -61,13 +60,11 @@ function LandlordDashboard() {
     });
     setNewAmount('');
     setNewRenterId('');
-    await delay();
     fetchData();
   };
 
   const fixPayoutInfo = async (instanceId: string) => {
     await axios.post(`http://localhost:8000/landlord/instances/${instanceId}/fix-payout-info`);
-    await delay();
     fetchData();
   };
 
